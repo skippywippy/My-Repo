@@ -135,7 +135,7 @@ S.pins.forEach(function(p,i){if(filt!=="All"&&p.tag!==filt)return;var a=el("arti
 var cv=el("div","cv "+(p.z||"t")+" k"+(i%3));if(p.img)cv.style.backgroundImage="url("+p.img+")";else cv.innerHTML=PLAY;
 var csEl=null;
 if(p.vid){var v=document.createElement("video");v.loop=true;v.muted=true;v.defaultMuted=true;v.playsInline=true;v.controls=true;v.preload="metadata";v.setAttribute("loop","");v.setAttribute("muted","");v.setAttribute("playsinline","");v.className="pv";v.style.opacity="0";
-v.onloadeddata=function(){v.style.opacity="1";if(csEl&&csEl.parentNode)csEl.parentNode.removeChild(csEl)};
+v.onloadeddata=function(){v.style.opacity="1";var sv=cv.querySelector("svg");if(sv&&sv.parentNode)sv.parentNode.removeChild(sv);if(csEl&&csEl.parentNode)csEl.parentNode.removeChild(csEl)};
 v.onerror=function(){if(v.parentNode)v.parentNode.removeChild(v)};
 v._load=function(){v.src=p.vid};
 cv.appendChild(v);vwatch(v)}
